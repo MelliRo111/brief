@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бриф на сайт-каталог · ART KISEL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#161E22; --bg2:#1C262B; --line:rgba(239,236,230,.12); --ink:#EFECE6;
+  --mute:rgba(239,236,230,.58); --acc:#FF6732; --acc-soft:rgba(255,103,50,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(92vw,980px);margin:0 auto}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:10;background:rgba(22,30,34,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.top img{height:17px;display:block}
+.prog{flex:1;max-width:360px;display:flex;align-items:center;gap:12px;font:500 12px/1 Unbounded;color:var(--mute)}
+.bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
+
+/* обложка */
+.hero{padding:clamp(64px,11vw,140px) 0 clamp(48px,7vw,90px);border-bottom:1px solid var(--line)}
+.kicker{font:500 13px/1 Unbounded;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:28px}
+h1{font:800 clamp(40px,7.4vw,86px)/1.02 Unbounded;letter-spacing:-.02em;margin:0 0 32px;text-wrap:balance}
+h1 span{color:var(--acc)}
+.lead{max-width:640px;font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:0 0 40px;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.facts span{border:1px solid var(--line);border-radius:100px;padding:10px 18px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:500}
+
+/* разделы */
+.sec{padding:clamp(56px,8vw,96px) 0 8px}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:baseline;margin-bottom:36px}
+.sec-num{font:300 clamp(40px,5vw,64px)/1 Unbounded;color:var(--acc)}
+.sec-head h2{font:700 clamp(24px,3vw,36px)/1.15 Unbounded;margin:0;letter-spacing:-.01em}
+.sec-head p{grid-column:2;margin:12px 0 0;color:var(--mute);max-width:620px}
+
+.q{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px 30px 30px;margin-bottom:14px;transition:border-color .2s}
+.q:focus-within{border-color:rgba(255,103,50,.55)}
+.q.done .qn{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.qh{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.qn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 12px/1 Unbounded;color:var(--mute);transition:.2s}
+.qt{font-weight:500;font-size:18px;line-height:1.4;padding-top:4px;text-wrap:pretty}
+.hint{display:block;font-weight:400;font-size:14.5px;color:var(--mute);margin-top:6px}
+.qb{padding-left:50px}
+
+input[type=text],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:10px 0;outline:none;resize:vertical;transition:border-color .2s}
+textarea{min-height:46px;field-sizing:content}
+input[type=text]:focus,textarea:focus{border-color:var(--acc)}
+::placeholder{color:rgba(239,236,230,.32)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:10px 18px;font-size:15px;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.chip span:hover{border-color:rgba(239,236,230,.35)}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:#161E22;font-weight:500}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.other{margin-top:2px}
+
+/* справка и платформы */
+.note{border-left:2px solid var(--acc);padding:6px 0 6px 22px;margin:22px 0 14px;color:var(--mute);font-size:15.5px;max-width:760px}
+.note b{color:var(--ink);font-weight:500}
+.plats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+.plat{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px 28px;position:relative}
+.plat.rec{border-color:var(--acc);background:linear-gradient(180deg,var(--acc-soft),var(--bg2) 60%)}
+.plat .tag{position:absolute;top:24px;right:24px;font:500 11px/1 Unbounded;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--bg);padding:7px 10px;border-radius:100px}
+.plat h3{font:700 20px/1.2 Unbounded;margin:0 0 6px}
+.plat .for{color:var(--mute);font-size:14.5px;margin:0 0 16px}
+.plat ul{list-style:none;padding:0;margin:0;font-size:15px}
+.plat li{padding-left:22px;position:relative;margin:6px 0}
+.plat li:before{position:absolute;left:0;top:0;font-weight:600}
+.plat li.p:before{content:"+";color:var(--acc)}
+.plat li.m:before{content:"−";color:var(--mute)}
+
+/* отправка */
+.send{padding:clamp(64px,9vw,110px) 0 40px;text-align:center}
+.send h2{font:800 clamp(28px,4.4vw,52px)/1.1 Unbounded;margin:0 0 18px;letter-spacing:-.01em}
+.send p{color:var(--mute);margin:0 auto 36px;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#161E22;border:0;border-radius:100px;padding:22px 40px;font:700 16px/1 Unbounded;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,103,50,.3)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.saved{font-size:13px;color:var(--mute);margin-top:22px}
+.ok{display:none;background:var(--bg2);border:1px solid var(--acc);border-radius:24px;padding:40px;max-width:620px;margin:0 auto}
+.ok.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer img{height:14px;display:block}
+
+@media (max-width:700px){
+  .q{padding:22px 20px 24px;border-radius:16px}
+  .qb{padding-left:0}
+  .plats{grid-template-columns:1fr}
+  .prog span{display:none}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head p{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a href="https://artkisel.by" target="_blank"><img src="logo.png" alt="ART KISEL"></a>
+  <div class="prog"><span id="pct">0%</span><div class="bar"><i id="bar"></i></div></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kicker">Бриф · сайт-каталог</div>
+  <h1>Сайт для изделий <span>из&nbsp;дерева</span></h1>
+  <p class="lead">Полочки, кроватки, стульчики, лесенки. Ответьте на&nbsp;вопросы&nbsp;— по&nbsp;ним мы предложим структуру, платформу и&nbsp;оценим сроки. Если на&nbsp;что-то пока нет ответа, пропустите: обсудим на&nbsp;созвоне.</p>
+  <div class="facts">
+    <span><b>7</b> разделов</span><span><b>~15</b> минут</span><span>Ответы сохраняются в&nbsp;браузере</span>
+  </div>
+</div></section>
+
+<form id="f" class="wrap" autocomplete="on"></form>
+
+<section class="send" id="send"><div class="wrap">
+  <div id="sendBox">
+    <h2>Готово? Отправляйте</h2>
+    <p>Мы изучим ответы и&nbsp;вернёмся с&nbsp;предложением по&nbsp;структуре, платформе, срокам и&nbsp;стоимости.</p>
+    <div class="btns"><button class="btn" id="go" type="button">Отправить бриф →</button></div>
+    <div class="saved" id="saved"></div>
+  </div>
+  <div class="ok" id="ok">
+    <h2 style="font-size:28px">Спасибо!</h2>
+    <p id="okText">Бриф у&nbsp;нас. Свяжемся в&nbsp;ближайшее время.</p>
+    <div class="btns"><button class="btn ghost" id="copy" type="button">Скопировать ответы</button><button class="btn ghost" id="dl" type="button">Скачать .txt</button></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="logo.png" alt="ART KISEL">
+  <span>Студия дизайна и&nbsp;продакшна · <a href="https://artkisel.by" target="_blank">artkisel.by</a></span>
+</div></footer>
+
+<script>
+/* Куда отправлять ответы: URL (Google Apps Script / Formspree и т.п.). Пусто — покажем «скопировать/скачать». */
+const ENDPOINT = '';
+
+const S = [
+ {t:'О бизнесе', d:'Кто вы и для кого делаете изделия.', q:[
+  {q:'Название мастерской или бренда', h:'Есть ли логотип, фирменные цвета, шрифты?', a:1},
+  {q:'Кто ваши покупатели?', c:['Родители','Дизайнеры интерьера','Детские сады и центры','Оптовики','Магазины'], o:1},
+  {q:'Чем вы отличаетесь от конкурентов?', h:'Порода дерева, ручная работа, безопасные краски, сертификаты, гарантия…', a:1},
+  {q:'Сайты, которые нравятся и не нравятся', h:'Пришлите 2–3 ссылки на понравившиеся и 1–2 на неудачные, если можете, с комментарием.', a:1},
+  {q:'Домен', r:['Есть','Нужно купить'], o:'Какой домен есть или хотите?'},
+ ]},
+ {t:'Каталог', d:'Какие товары и как их показывать.', q:[
+  {q:'Сколько товаров сейчас и через год?', r:['До 30','30–100','Больше 100']},
+  {q:'Какие категории нужны?', c:['Полки','Кроватки','Стульчики','Лесенки / Пиклер','Столы','Игрушки','Хранение'], o:1},
+  {q:'У товаров есть варианты?', h:'И меняется ли от них цена?', c:['Размер','Цвет','Порода дерева','Покрытие','Нет вариантов'], o:'Как влияют на цену?'},
+  {q:'Делаете по индивидуальным размерам?', h:'Нужна ли на сайте форма «рассчитать индивидуальный заказ»?', r:['Да, нужна форма','Да, но через звонок','Нет']},
+  {q:'Что указать в карточке товара?', c:['Размеры','Материал','Покрытие','Вес','Нагрузка','Возраст ребёнка','Срок изготовления','Гарантия'], o:1},
+  {q:'Нужны ли фильтры в каталоге?', c:['Цена','Возраст','Материал','Комната','Не нужны']},
+  {q:'Фото и видео изделий', c:['Есть на белом фоне','Есть в интерьере','Есть видео','Нужна съёмка'], o:'Кто будет снимать, если фото нет?'},
+  {q:'Цены на сайте', r:['Показываем открыто','«По запросу»','По-разному']},
+  {q:'Наличие', h:'Нужно ли показывать остатки на сайте?', r:['Всё под заказ','Есть в наличии','И то, и то']},
+  {q:'Кто будет обновлять товары и цены после запуска?', r:['Сами','Студия','Решим позже']},
+ ]},
+ {t:'Оформление заказа', d:'Как клиент покупает и куда приходят заявки.', q:[
+  {q:'Какой сценарий заказа нужен?', h:'А — витрина и заявка, вы перезваниваете. Б — корзина и заявка без оплаты, оплата после подтверждения. В — полноценный магазин с оплатой на сайте.', r:['А · витрина + заявка','Б · корзина без оплаты','В · оплата на сайте','Не знаю, посоветуйте']},
+  {q:'Предоплата для изделий под заказ', r:['100%','Частичная','Без предоплаты'], o:'Сколько процентов?'},
+  {q:'Куда присылать заявки?', c:['Почта','Telegram','Viber','CRM','Google-таблица'], o:1},
+  {q:'Кнопки мессенджеров на сайте', c:['Telegram','Viber','WhatsApp','Instagram','Не нужны']},
+  {q:'Скидки и бонусы', c:['Промокоды','Акции','Подарочные сертификаты','Не нужны']},
+  {q:'Личный кабинет покупателя', h:'Для такого каталога он обычно не нужен.', r:['Нужен','Не нужен']},
+ ]},
+ {t:'Оплата', d:'Как клиенты будут платить.', note:'<b>Справка.</b> Для Беларуси: bePaid, WebPay, Assist (карты), ЕРИП через bePaid или Express-Pay. Для России: ЮKassa, CloudPayments, Т-Банк. Подключение занимает от&nbsp;нескольких дней до&nbsp;пары недель. Банк попросит сайт с&nbsp;офертой, реквизитами и&nbsp;политикой конфиденциальности, их мы подготовим.', q:[
+  {q:'Способы оплаты', c:['Карта онлайн','ЕРИП','Рассрочка («Халва», «Карта покупок»)','Наличные курьеру','Безнал для юрлиц'], o:1},
+  {q:'Интернет-эквайринг', h:'Если договора нет, укажите банк, где открыт расчётный счёт.', r:['Договор есть','Нет'], o:'Банк'},
+  {q:'Валюта цен', c:['BYN','RUB','USD','EUR']},
+  {q:'Документы для покупателей', c:['Чеки','Накладные','Счёт-фактуры для юрлиц'], o:1},
+ ]},
+ {t:'Регионы и доставка', d:'Куда и как вы отправляете изделия.', q:[
+  {q:'Где продаёте?', c:['Свой город','Вся Беларусь','Россия','СНГ','Европа'], o:'Ваш город'},
+  {q:'Языки сайта', c:['Русский','Белорусский','Английский']},
+  {q:'Способы доставки', c:['Самовывоз','Свой курьер','Европочта','Белпочта','СДЭК','Транспортная компания'], o:1},
+  {q:'Стоимость доставки', r:['Фиксированная','Бесплатно от суммы','Зависит от региона','Рассчитываем отдельно'], o:'Подробности'},
+  {q:'Крупные изделия', h:'Отправляете в разборе? Есть ли сборка и установка у клиента?', a:1},
+  {q:'Сроки', h:'Сколько дней занимает изготовление и сколько доставка?', a:1},
+  {q:'Возврат и обмен', h:'Для изделий под заказ правила обычно отличаются.', a:1},
+ ]},
+ {t:'Контент и документы', d:'Тексты, доверие, юридическая часть.', q:[
+  {q:'Кто пишет тексты?', h:'О мастерской, описания товаров, уход за изделием, частые вопросы.', r:['Сами','Студия','Вместе']},
+  {q:'Что есть для доверия?', h:'Для детской мебели это особенно важно.', c:['Отзывы','Фото изделий у клиентов','Сертификаты безопасности','Пока ничего']},
+  {q:'Реквизиты и документы', h:'УНП, юр. адрес — для подвала сайта и оферты. Нужна ли помощь с публичной офертой и политикой обработки персональных данных?', r:['Документы есть','Нужна помощь'], o:'Реквизиты можно вписать сюда или прислать отдельно'},
+ ]},
+ {t:'Продвижение и запуск', d:'Что будет с сайтом после запуска.', q:[
+  {q:'Аналитика и реклама', c:['SEO','Яндекс Метрика','Google Analytics','Пиксели для рекламы']},
+  {q:'Выгрузка товаров на площадки', c:['Instagram / Facebook','Яндекс Маркет','Wildberries','Ozon','Не нужно']},
+  {q:'Блог', h:'Статьи вроде «как выбрать лесенку Пиклер» хорошо приводят людей из поиска.', r:['Нужен','Не нужен','Позже']},
+  {q:'Поддержка после запуска', r:['Сами','Абонентская поддержка студии','Обсудим']},
+  {q:'Бюджет и сроки', h:'Есть ли дата, к которой сайт нужен обязательно?', a:1},
+ ]},
+];
+
+const PLATS = `
+<div class="sec-head" style="margin-top:56px"><div class="sec-num">→</div><h2>Варианты платформы</h2><p>Для справки: так мы видим варианты. Окончательно выберем вместе после брифа.</p></div>
+<div class="plats">
+ <div class="plat rec"><span class="tag">Советуем</span><h3>Tilda</h3><p class="for">До 100–200 товаров, красивая витрина</p><ul>
+  <li class="p">Быстрый запуск и&nbsp;сильный дизайн</li><li class="p">Каталог, корзина, bePaid, WebPay, Assist</li><li class="p">Товары и&nbsp;цены легко править самим</li><li class="m">Ежегодная подписка</li><li class="m">Тяжеловата для больших каталогов с&nbsp;фильтрами</li></ul></div>
+ <div class="plat"><h3>WordPress + WooCommerce</h3><p class="for">Много товаров, сложные варианты</p><ul>
+  <li class="p">Гибко, любые фильтры</li><li class="p">Плагины под белорусские платёжки</li><li class="m">Нужен хостинг и&nbsp;обновления</li><li class="m">Сложнее в&nbsp;самостоятельном управлении</li></ul></div>
+ <div class="plat"><h3>InSales / Битрикс</h3><p class="for">Большой магазин с&nbsp;учётом склада</p><ul>
+  <li class="p">Заточены под интернет-торговлю</li><li class="p">Интеграция с&nbsp;1С</li><li class="m">Дороже</li><li class="m">Меньше свободы в&nbsp;дизайне</li></ul></div>
+ <div class="plat"><h3>Витрина + мессенджер</h3><p class="for">Мало товаров, всё под заказ</p><ul>
+  <li class="p">Дёшево и&nbsp;быстро</li><li class="p">Оплата по&nbsp;счёту или ЕРИП после звонка</li><li class="m">Нет онлайн-оплаты на&nbsp;сайте</li></ul></div>
+</div>
+<p class="note"><b>Наша рекомендация:</b> Tilda и&nbsp;сценарий Б (корзина + заявка), а&nbsp;онлайн-оплату подключаем следом, когда будет готов эквайринг. Изделия из&nbsp;дерева почти всегда делаются под заказ, размеры и&nbsp;сроки всё равно уточняются. Так сайт запускается сразу, без ожидания банка.</p>`;
+
+const nbsp = s => s.replace(/(^|\s)([а-яёА-ЯЁa-zA-Z]{1,2})\s/g,'$1$2 ');
+const f = document.getElementById('f'); let n = 0, html = '';
+S.forEach((s,si)=>{
+  html += `<section class="sec" id="s${si+1}"><div class="sec-head"><div class="sec-num">0${si+1}</div><h2>${s.t}</h2><p>${s.d}</p></div>`;
+  if(s.note) html += `<p class="note" style="margin-top:0;margin-bottom:24px">${s.note}</p>`;
+  s.q.forEach(q=>{
+    n++; const id='q'+n; let b='';
+    const opts = q.c||q.r;
+    if(opts){ b+='<div class="chips">'+opts.map(o=>`<label class="chip"><input type="${q.c?'checkbox':'radio'}" name="${id}" value="${o}"><span>${nbsp(o)}</span></label>`).join('')+'</div>';
+      if(q.o) b+=`<input type="text" class="other" name="${id}_x" placeholder="${q.o===1?'Другое — впишите':q.o}">`;
+    } else b+=`<textarea name="${id}" rows="1" placeholder="Ваш ответ"></textarea>`;
+    html += `<div class="q" data-q="${id}"><div class="qh"><div class="qn">${n}</div><div class="qt">${nbsp(q.q)}${q.h?`<span class="hint">${nbsp(q.h)}</span>`:''}</div></div><div class="qb">${b}</div></div>`;
+  });
+  if(si===3) html += PLATS;
+  html += '</section>';
+});
+f.innerHTML = html;
+
+const KEY='ak-brief-catalog', TOTAL=n;
+function data(){const o={};new FormData(f).forEach((v,k)=>{if(!v)return;o[k]=o[k]?o[k]+', '+v:v});return o}
+function update(){
+  const d=data(); let done=0;
+  document.querySelectorAll('.q').forEach(el=>{const id=el.dataset.q,ok=!!(d[id]||d[id+'_x']);el.classList.toggle('done',ok);if(ok)done++});
+  const p=Math.round(done/TOTAL*100); document.getElementById('bar').style.width=p+'%'; document.getElementById('pct').textContent=p+'%';
+  localStorage.setItem(KEY,JSON.stringify(d));
+  document.getElementById('saved').textContent = done?`Отвечено ${done} из ${TOTAL}. Черновик сохранён в этом браузере.`:'';
+}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,v])=>{
+  const els=f.elements[k]; if(!els)return;
+  if(els.length&&els[0]&&els[0].type){[...els].forEach(e=>{if(v.split(', ').includes(e.value))e.checked=true})}
+  else if(els.type==='checkbox'||els.type==='radio'){if(v.split(', ').includes(els.value))els.checked=true}
+  else els.value=v;
+})}catch(e){}
+f.addEventListener('input',update); f.addEventListener('change',update); update();
+
+function asText(){
+  const d=data(); let t='БРИФ · САЙТ-КАТАЛОГ · ART KISEL\n'; let i=0;
+  S.forEach((s,si)=>{t+=`\n0${si+1}. ${s.t.toUpperCase()}\n`;s.q.forEach(q=>{i++;const a=[d['q'+i],d['q'+i+'_x']].filter(Boolean).join(' — ');t+=`${i}. ${q.q}\n   ${a||'—'}\n`})});
+  return t;
+}
+document.getElementById('go').onclick=async()=>{
+  const ok=document.getElementById('ok'), txt=document.getElementById('okText');
+  if(ENDPOINT){ try{ await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({text:asText(),answers:data()})}); }
+    catch(e){ txt.textContent='Не получилось отправить. Скопируйте ответы и пришлите нам в мессенджер.'; } }
+  else txt.innerHTML='Скопируйте ответы и&nbsp;пришлите нам в&nbsp;мессенджер или на&nbsp;почту&nbsp;— или скачайте файлом.';
+  document.getElementById('sendBox').style.display='none'; ok.classList.add('show');
+};
+document.getElementById('copy').onclick=e=>{navigator.clipboard.writeText(asText());e.target.textContent='Скопировано ✓'};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([asText()],{type:'text/plain'}));a.download='бриф_сайт-каталог.txt';a.click()};
+</script>
+</body>
+</html>
