@@ -146,7 +146,7 @@ footer img{height:14px;display:block}
 
 <script>
 /* Куда отправлять ответы: URL (Google Apps Script / Formspree и т.п.). Пусто — покажем «скопировать/скачать». */
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzGukzRDkhyvPJGxeKblrInL3EQKrKoeHfi9LrAHdVYbIudipWkVrxxTPC5iB68l5jZ/exec';
 
 const S = [
  {t:'О бизнесе', d:'Кто вы и для кого делаете изделия.', q:[
@@ -254,14 +254,19 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEac
 })}catch(e){}
 f.addEventListener('input',update); f.addEventListener('change',update); update();
 
+function rows(){
+  const d=data(); let i=0, r=[];
+  S.forEach(s=>s.q.forEach(q=>{i++;r.push([`${i}. ${q.q}`,[d['q'+i],d['q'+i+'_x']].filter(Boolean).join(' — ')])}));
+  return r;
+}
 function asText(){
-  const d=data(); let t='БРИФ · САЙТ-КАТАЛОГ · ART KISEL\n'; let i=0;
-  S.forEach((s,si)=>{t+=`\n0${si+1}. ${s.t.toUpperCase()}\n`;s.q.forEach(q=>{i++;const a=[d['q'+i],d['q'+i+'_x']].filter(Boolean).join(' — ');t+=`${i}. ${q.q}\n   ${a||'—'}\n`})});
+  const r=rows(); let t='БРИФ · САЙТ-КАТАЛОГ · ART KISEL\n'; let i=0;
+  S.forEach((s,si)=>{t+=`\n0${si+1}. ${s.t.toUpperCase()}\n`;s.q.forEach(()=>{const [q,a]=r[i++];t+=`${q}\n   ${a||'—'}\n`})});
   return t;
 }
 document.getElementById('go').onclick=async()=>{
   const ok=document.getElementById('ok'), txt=document.getElementById('okText');
-  if(ENDPOINT){ try{ await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({text:asText(),answers:data()})}); }
+  if(ENDPOINT){ try{ await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({text:asText(),rows:rows()})}); }
     catch(e){ txt.textContent='Не получилось отправить. Скопируйте ответы и пришлите нам в мессенджер.'; } }
   else txt.innerHTML='Скопируйте ответы и&nbsp;пришлите нам в&nbsp;мессенджер или на&nbsp;почту&nbsp;— или скачайте файлом.';
   document.getElementById('sendBox').style.display='none'; ok.classList.add('show');
